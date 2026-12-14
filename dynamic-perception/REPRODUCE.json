@@ -1,0 +1,16 @@
+{
+  "environment": {
+    "python": "3.14.4",
+    "packages": {},
+    "external": {"z3": "4.13.3", "cvc5": "1.4.2+282d5e0"}
+  },
+  "build": "python -B reproduce.py --input reproduction-input.json",
+  "entries": [
+    {
+      "command": ["{python}", "-B", "reproduce.py", "--input", "{input}"],
+      "input": "reproduction-input.json",
+      "error_code": 2,
+      "error_class": "INPUT_ERROR"
+    }
+  ]
+}

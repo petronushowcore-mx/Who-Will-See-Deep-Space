@@ -19,7 +19,7 @@ Contact: research@petronus.eu
 | [Timestamp](Who%20Will%20See%20Deep%20Space.md.ots) | OpenTimestamps proof of the essay |
 | [Public key](PETRONUS-Research-public-key.asc) | PETRONUS Research public key |
 
-The essay and its formal companion, Dynamic Perception and Identity Preservation, share one DOI: 10.7910/DVN/QDBG5E (Harvard Dataverse). The companion joins the same record in its next version.
+[Dynamic Perception and Identity Preservation](dynamic-perception/README.md) is the formal companion to this essay.
 
 ## Verify
 

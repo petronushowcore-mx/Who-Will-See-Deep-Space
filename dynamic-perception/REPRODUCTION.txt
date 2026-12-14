@@ -1,0 +1,116 @@
+Dynamic Perception and Identity Preservation: reproduction output
+
+The runner executed the pinned source bytes from standard input with equivalent arguments.
+The commands shown below reproduce the same invocations from files.
+Lines that begin with SHA256 and Exit are written by the runner: the digest of the executed bytes and the exit status. The other lines are the programs' standard output.
+
+Python 3.14.4
+z3 version: Z3 version 4.13.3 - 64 bit
+cvc5 version: cvc5 1.4.2 [git 282d5e0 on branch HEAD]
+
+$ python3 -B verify_composite_beacon.py
+SHA256 b3ce2b75ad1a85d760f767e92b0a1f7d445d12320ca56af2e134d6e187c8b187
+PASS bit inputs: both built-in integer colours work; malformed calibration fields yield no wiring; a malformed working colour is refused before any read, and a malformed working bit before the terminal channel is selected
+PASS fixture inputs: a calibration or beacon version that is not a built-in integer, an episode value or terminal reading that is not a bit, a beacon wiring or episode wiring outside the four declared wirings or given through a tuple or string subclass, and a negative or Boolean start tick of a working episode are refused
+PASS calibration: 32/32 recoveries over 32 distinct cases; 8/32 fixed-left errors
+PASS read budget. At n=10, k=1 and unit prices, direct costs 30 and reuse costs 24. Reuse saves (18, 18) against recalibrating every episode.
+PASS read budget. At n=10, k=2 and unit prices, direct costs 30 and reuse costs 28. Reuse saves (16, 16) against recalibrating every episode.
+PASS hidden-loss illustration: attainable rates {1/5, 1/2} in the two-case model; equal averages can have different peaks
+Exit 0
+
+$ python3 -B verify_early_finish_20261126.py
+SHA256 7ff795fde15cffd8de190b33c3ebf4a582d31837891ac6afa828c82d3c6ed9a2
+PASS DEADLINE_TYPE
+PASS TIME_TYPE
+PASS MALFORMED_TRANSITION
+PASS UNKNOWN_MODE
+PASS ACTION_NAME_TYPE
+PASS ACTION_ORDER
+PASS FIRST_COMMON_MOVE
+PASS EARLY_FINISH_NO_ACTION
+PASS REMAINING_DUTY_NO_ACTION
+PASS REMAINING_DUTY_SATISFIED
+PASS REMAINING_DUTY_FAILS_ON_ONE_OUTCOME
+PASS SAME_RECORD_MIXED_STATUS
+PASS COMMON_QUERY_RESOLVES_MIXED_STATUS
+PASS MISSING_SUCCESSOR_IN_ONE_HISTORY
+PASS SAME_NEW_RECORD_REJECTS_INTEGRITY_FAILURE
+PASS EARLY_FINISH_REQUIRES_SAFE_PREFIX
+PASS HORIZON_REQUIRES_SAFE_PREFIX
+PASS CLOSURE_REQUIRES_PERMISSION
+PASS ACCEPTED_RECORD_WITH_VALID_MICROSTEPS
+PASS ACCEPTED_RECORD_WITH_HIDDEN_MICROSTEP_VIOLATION
+PASS SAME_RECORD_NO_COMMON_ACTION
+PASS DISTINCT_RECORDS_ALLOW_ADAPTATION
+PASS SECOND_COMMON_ACTION_SUCCEEDS
+PASS 16 scenarios; 11 altered rules detected
+Exit 0
+
+$ python3 -B verify_face_flash_20261127.py --z3 /usr/bin/z3 --cvc5 /opt/tools/bin/cvc5
+SHA256 003be3c7e6853b75f36f3da4844217b9042d48f2facd16f21e58c2f56a23e10c
+PASS family_restriction_and_bypass
+PASS reachable_one_pass_edges
+PASS persistent_modes_and_their_union
+PASS typed_square_complementary_route
+PASS typed_square_C_route_requires_C_forwarding
+PASS typed_square_C_route_requires_both_contacts
+PASS typed_square_direct_route_and_block
+PASS matching_faces_need_active_contact
+PASS active_contact_map_needs_internal_rule
+PASS complete_snapshot_and_forwarding
+PASS partial_XY_unknown
+PASS covered_XY_absence
+PASS cells_do_not_determine_shared_move
+PASS active_contacts_determine_move
+PASS single_use_port_contention
+PASS timed_schedules_successes
+PASS schedule_population
+PASS timed_schedules_oracle
+PASS union_false_positives
+PASS timed_bridge_absent_in_each_snapshot
+PASS same_union_opposite_arrival
+PASS persistent_mode_vs_change
+PASS first_difference_L
+PASS first_difference_X
+PASS one_tick_processing_delay_L
+PASS one_tick_processing_delay_X
+PASS probe_bypassing_X_rule_shows_no_reachability_difference
+PASS immediate_transfer_without_waiting
+PASS no_retention_during_a_gap
+PASS retention_during_a_gap
+PASS possible_vs_guaranteed_or_blocked
+PASS square_minimum_slides
+PASS T_minimum_slides
+PASS line_minimum_slides
+PASS reachability_onset_counts_and_L_in_every_row
+PASS same_Y_readout_reachability_and_carriage
+PASS cleared_memory_after_same_slide_path
+PASS carriage_needs_tile_at_sensor
+PASS trace_rejects_masks_outside_domain
+PASS trace_rejects_arguments_outside_domain
+PASS onset_rows_are_sets
+PASS observation_rejects_names_claiming_equality
+PASS forced_L_observed_histories
+PASS forced_X_observed_histories
+PASS forced_first_diagnostic_ticks
+PASS forced_closed_contact_history
+PASS allowed_wait_shares_zero_record
+PASS allowed_refusal_shares_zero_record
+PASS reachability_difference_is_not_guaranteed_diagnosis
+PASS positive_optional_record_excludes_holder
+PASS bypassing_rule_has_same_observed_history
+PASS legacy_first_difference_compatibility
+PASS z3_ordered_schedules
+PASS z3_square_no_exchange_within_3
+PASS z3_square_exchange_within_4
+PASS z3_T_no_exchange_within_5
+PASS z3_T_exchange_within_6
+PASS z3_line_no_exchange_within_11
+PASS cvc5_ordered_schedules
+PASS cvc5_square_no_exchange_within_3
+PASS cvc5_square_exchange_within_4
+PASS cvc5_T_no_exchange_within_5
+PASS cvc5_T_exchange_within_6
+PASS cvc5_line_no_exchange_within_11
+64/64 checks passed
+Exit 0
